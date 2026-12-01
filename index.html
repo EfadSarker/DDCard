@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double Drop Card — News Photo Card Maker</title>
+<meta name="description" content="Create beautiful Bangla news photo cards with headlines, images and custom layouts.">
+<style>
+:root{font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#172033;background:#f3f5f8}*{box-sizing:border-box}body{margin:0}header{background:#101b32;color:white;padding:18px max(20px,calc((100% - 1180px)/2);display:flex;align-items:center;justify-content:space-between}header strong{font-size:21px;letter-spacing:-.5px}header span{color:#b7c5dc;font-size:13px}.wrap{max-width:1180px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:360px 1fr;gap:24px}.panel,.preview{background:white;border:1px solid #e2e7ef;border-radius:16px;padding:20px;box-shadow:0 8px 28px #1b2a4410}.panel h2{font-size:18px;margin:0 0 16px}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#45536b}input,textarea,select{width:100%;border:1px solid #d7deea;border-radius:9px;padding:11px 12px;font:inherit;font-size:14px;background:#fff}textarea{min-height:100px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;background:#e9eef6;color:#1c2b45}button.primary{background:#e12d42;color:white}button.dark{background:#14213a;color:white}button:hover{filter:brightness(.96)}.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:580px;background:linear-gradient(135deg,#e8edf5,#f7f8fb)}.card{width:min(100%,760px);aspect-ratio:4/5;background:#101b32;position:relative;overflow:hidden;color:white;display:flex;flex-direction:column;box-shadow:0 16px 40px #15233c33}.mast{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #e12d42;background:#fff;color:#172033}.brand{font-weight:900;font-size:22px;letter-spacing:-1px}.brand b{color:#e12d42}.tag{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#e12d42}.photo{height:54%;background:#27334b center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#b9c5d9;font-size:13px}.photo img{width:100%;height:100%;object-fit:cover}.headline{flex:1;padding:20px 22px 12px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#111d35,#263653)}.headline h1{font-size:clamp(24px,4.2vw,42px);line-height:1.2;margin:0;font-weight:900;overflow-wrap:anywhere}.headline p{margin:12px 0 0;color:#d2dbea;font-size:15px;line-height:1.5}.foot{padding:12px 20px;background:#e12d42;display:flex;justify-content:space-between;font-size:11px;font-weight:800}.hint{font-size:12px;color:#6c7890;margin-top:12px;text-align:center}.hidden{display:none}@media(max-width:800px){.wrap{grid-template-columns:1fr}.preview{min-height:400px;padding:12px}.card{width:min(100%,520px)}header{padding:16px 18px}} 
+</style>
+</head>
+<body>
+<header><strong>DOUBLE <span style="color:#ef4054">DROP</span> CARD</strong><span>Bangla News Photo Card Studio</span></header>
+<main class="wrap">
+<section class="panel">
+<h2>আপনার নিউজ কার্ড তৈরি করুন</h2>
+<div class="field"><label for="brand">পেজ / সংবাদমাধ্যমের নাম</label><input id="brand" value="DOUBLE DROP NEWS"></div>
+<div class="field"><label for="category">ক্যাটাগরি</label><input id="category" value="সর্বশেষ সংবাদ"></div>
+<div class="field"><label for="headline">প্রধান শিরোনাম</label><textarea id="headline" placeholder="এখানে খবরের শিরোনাম লিখুন">আপনার খবরের আকর্ষণীয় শিরোনাম এখানে লিখুন</textarea></div>
+<div class="field"><label for="sub">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label><textarea id="sub" placeholder="খবরের সংক্ষিপ্ত বিবরণ"></textarea></div>
+<div class="field"><label for="image">ছবির URL অথবা নিজের ছবি আপলোড</label><input id="image" placeholder="https://example.com/photo.jpg"><input id="upload" type="file" accept="image/*" style="margin-top:8px"></div>
+<div class="field"><label for="date">তারিখ / ফুটার</label><input id="date" value="DOUBLE DROP • NEWS UPDATE"></div>
+<div class="field"><label for="theme">ডিজাইন</label><select id="theme"><option value="red">লাল — ব্রেকিং নিউজ</option><option value="blue">নীল — ক্লাসিক</option><option value="green">সবুজ — বিশেষ প্রতিবেদন</option></select></div>
+<div class="actions"><button class="primary" id="download">PNG ডাউনলোড</button><button class="dark" id="share">শেয়ার</button><button id="reset">রিসেট</button></div>
+<p class="hint">সব পরিবর্তন সঙ্গে সঙ্গে প্রিভিউতে দেখা যাবে। ডাউনলোডের জন্য PNG বাটনে চাপ দিন।</p>
+</section>
+<section class="preview">
+<div class="card" id="card">
+<div class="mast"><div class="brand" id="vbrand">DOUBLE <b>DROP</b> NEWS</div><div class="tag" id="vcat">সর্বশেষ সংবাদ</div></div>
+<div class="photo" id="photo">আপনার ছবি এখানে দেখা যাবে</div>
+<div class="headline"><h1 id="vheadline">আপনার খবরের আকর্ষণীয় শিরোনাম এখানে লিখুন</h1><p id="vsub"></p></div>
+<div class="foot"><span>BREAKING UPDATE</span><span id="vdate">DOUBLE DROP • NEWS UPDATE</span></div>
+</div><p class="hint">৪:৫ অনুপাত • সোশ্যাল মিডিয়ার জন্য প্রস্তুত</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let imageData='';
+function update(){const brand=$('brand').value.trim()||'DOUBLE DROP NEWS';$('vbrand').innerHTML=brand.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');$('vcat').textContent=$('category').value;$('vheadline').textContent=$('headline').value;$('vsub').textContent=$('sub').value;$('vdate').textContent=$('date').value;const url=imageData||$('image').value.trim();$('photo').innerHTML=url?'<img alt="News photo" src="'+url.replace(/"/g,'&quot;')+'">':'আপনার ছবি এখানে দেখা যাবে';const t=$('theme').value;const c={red:'#e12d42',blue:'#2563eb',green:'#16834a'}[t];document.querySelector('.foot').style.background=c;document.querySelector('.mast').style.borderColor=c;document.querySelector('.tag').style.color=c}
+document.querySelectorAll('input,textarea,select').forEach(el=>el.addEventListener('input',update));$('upload').addEventListener('change',e=>{const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>{imageData=r.result;update()};r.readAsDataURL(f)}});$('download').addEventListener('click',async()=>{if(!window.html2canvas){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}const canvas=await html2canvas($('card'),{scale:2,useCORS:true,backgroundColor:null});const a=document.createElement('a');a.download='double-drop-news-card.png';a.href=canvas.toDataURL('image/png');a.click()});$('share').addEventListener('click',async()=>{const text=$('headline').value;if(navigator.share){try{await navigator.share({title:'Double Drop News',text})}catch(e){}}else{await navigator.clipboard.writeText(text);alert('শিরোনাম কপি হয়েছে')}});$('reset').addEventListener('click',()=>{['brand','category','headline','sub','image','date'].forEach(id=>$(id).value='');$('upload').value='';imageData='';update()});update();
+</script>
+</body></html>
