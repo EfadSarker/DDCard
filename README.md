@@ -1,2 +1,0 @@
-# DDCard
-Double Drop Card
